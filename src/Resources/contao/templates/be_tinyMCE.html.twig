@@ -1,0 +1,21 @@
+{% extends '@Contao/backend/rte/_full.html.twig' %}
+
+{% block toolbar %}
+    toolbar: 'link unlink | image | blocks | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | code | ai-text',
+{% endblock %}
+
+{% block custom %}
+    {{ parent() }}
+    external_plugins: {
+        contaoGpt: '{{ asset('bundles/gpt/js/contao-gpt-editor.js')|e('js') }}',
+    },
+    contao_gpt: {
+        endpoint: '{{ path('Codebuster\\GptBundle\\Controller\\GptController')|e('js') }}',
+        button: '{{ 'MSC.contaoGpt.button'|trans({}, 'contao_default')|e('js') }}',
+        title: '{{ 'MSC.contaoGpt.title'|trans({}, 'contao_default')|e('js') }}',
+        prompt: '{{ 'MSC.contaoGpt.prompt'|trans({}, 'contao_default')|e('js') }}',
+        cancel: '{{ 'MSC.contaoGpt.cancel'|trans({}, 'contao_default')|e('js') }}',
+        insert: '{{ 'MSC.contaoGpt.insert'|trans({}, 'contao_default')|e('js') }}',
+        failure: '{{ 'MSC.contaoGpt.failure'|trans({}, 'contao_default')|e('js') }}',
+    },
+{% endblock %}

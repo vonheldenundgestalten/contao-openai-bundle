@@ -38,7 +38,7 @@
     ],
     "require": {
         "php": "^8.0",
-        "contao/core-bundle": "^5.3"
+        "contao/core-bundle": "^6.1"
     },
     "require-dev": {
         "contao/manager-plugin": "^2.3.1"
