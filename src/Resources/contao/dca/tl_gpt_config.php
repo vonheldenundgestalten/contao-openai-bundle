@@ -5,6 +5,7 @@
  */
 
 use Codebuster\GptBundle\Classes\GptClass;
+use Codebuster\GptBundle\Classes\GptModels;
 use Contao\Controller;
 use Contao\DC_File;
 use Contao\Database;
@@ -17,9 +18,9 @@ $loadGptDefault = static function ($default): \Closure {
     };
 };
 
-$gptModels = ['gpt-6-luna', 'gpt-5.6-luna', 'gpt-6.1-sol', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.4-mini', 'gpt-5.4', 'gpt-4.1-mini'];
-$loadGptModel = static function ($value) use ($gptModels) {
-    return in_array($value, $gptModels, true) ? $value : 'gpt-6-luna';
+$gptModels = GptModels::SUPPORTED_MODELS;
+$loadGptModel = static function ($value) {
+    return GptModels::resolve($value);
 };
 
 $GLOBALS['TL_DCA'][$strTable] = [

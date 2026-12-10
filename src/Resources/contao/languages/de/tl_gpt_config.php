@@ -13,6 +13,6 @@ $GLOBALS["TL_LANG"][$strTable] = [
     "gpt_model_chat"        => ["OpenAI-Chatmodell","GPT-6 Luna ist das kosteneffiziente Standardmodell für SEO-Texte. Modelle können im <a href='https://developers.openai.com/api/docs/models' target='_blank' style='font-weight:bold;'>OpenAI-Modellkatalog</a> verglichen werden."],
     "gpt_title_prompt"      => ["SEO-Titel-Prompt","Ein direkt nutzbarer Prompt ist voreingestellt und kann an den redaktionellen Stil angepasst werden."],
     "gpt_desc_prompt"       => ["SEO-Beschreibungs-Prompt","Ein direkt nutzbarer Prompt mit einer Begrenzung auf 160 Zeichen ist voreingestellt."],
-    "gpt_temp"              => ["Temperatur","Steuert die Variation der Ausgabe zwischen 0 und 1. Der Standardwert 0,5 verbindet Konsistenz mit Variation. GPT-6.1 Sol ignoriert diese Einstellung."],
-    "gpt_max_tokens"        => ["Maximale Ausgabe-Token","Begrenzt die generierte Ausgabe. Der Standardwert beträgt 300 Token. GPT-6.1 Sol ergänzt 4.096 Token für die Denkverarbeitung; das Gesamtlimit umfasst Denkverarbeitung und sichtbare Ausgabe."]
+    "gpt_temp"              => ["Temperatur","Steuert die Variation der Ausgabe zwischen 0 und 1. Der Standardwert 0,5 verbindet Konsistenz mit Variation. GPT-6.2 Sol und GPT-6.1 Sol ignorieren diese Einstellung."],
+    "gpt_max_tokens"        => ["Maximale Ausgabe-Token","Begrenzt die generierte Ausgabe. Der Standardwert beträgt 300 Token. GPT-6.2 Sol und GPT-6.1 Sol ergänzen 4.096 Token für die Denkverarbeitung; das Gesamtlimit umfasst Denkverarbeitung und sichtbare Ausgabe."]
 ];

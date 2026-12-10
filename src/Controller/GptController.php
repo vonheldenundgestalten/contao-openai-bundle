@@ -3,6 +3,7 @@
 namespace Codebuster\GptBundle\Controller;
 
 use Codebuster\GptBundle\Classes\GptClass;
+use Codebuster\GptBundle\Classes\GptModels;
 use Contao\Config;
 use Contao\System;
 use JsonException;
@@ -16,23 +17,12 @@ use Throwable;
 #[Route('/_gpt', name: GptController::class, defaults: ['_scope' => 'backend', '_token_check' => true])]
 class GptController
 {
-    private const DEFAULT_MODEL = 'gpt-6-luna';
     private const DEFAULT_TITLE_PROMPT = 'Write a concise and compelling SEO page title of 5 to 6 words for the supplied page content. Return only the title.';
     private const DEFAULT_DESCRIPTION_PROMPT = 'Write a clear and appealing SEO meta description of no more than 160 characters including spaces for the supplied page content. Return only the description.';
     private const SEO_LANGUAGE_INSTRUCTION = 'MANDATORY OUTPUT LANGUAGE: Detect the predominant language inside <page_content> and write the entire SEO output only in that language. Do not use the language of the prompt unless it matches the page content.';
     private const SEO_CONFIGURED_LANGUAGE_INSTRUCTION = 'MANDATORY OUTPUT LANGUAGE: The page language configured in the CMS is <%s>. Write the entire SEO output only in this language. This configured language is authoritative; do not infer the output language from the prompt or page content.';
     private const DEFAULT_TEMPERATURE = 0.5;
     private const DEFAULT_MAX_TOKENS = 300;
-    private const SUPPORTED_MODELS = [
-        'gpt-6-luna',
-        'gpt-5.6-luna',
-        'gpt-6.1-sol',
-        'gpt-5.6-terra',
-        'gpt-5.6-sol',
-        'gpt-5.4-mini',
-        'gpt-5.4',
-        'gpt-4.1-mini',
-    ];
 
     public function __invoke(Request $request): Response
     {
@@ -263,12 +253,12 @@ class GptController
             'temperature' => $this->getTemperature(),
         ];
 
-        if ($model === 'gpt-6.1-sol') {
+        if (in_array($model, GptModels::REASONING_MODELS, true)) {
             $postData['reasoning_effort'] = 'low';
             unset($postData['temperature']);
             // The completion limit includes reasoning tokens as well as visible output.
             $postData['max_completion_tokens'] += 4096;
-        } elseif ($model === 'gpt-6-luna' || preg_match('/^gpt-5\.(?:4|6)(?:-|$)/', $model)) {
+        } else {
             $postData['reasoning_effort'] = 'none';
         }
 
@@ -288,9 +278,7 @@ class GptController
 
     private function getModel(): string
     {
-        $model = (string) Config::get('gpt_model_chat');
-
-        return in_array($model, self::SUPPORTED_MODELS, true) ? $model : self::DEFAULT_MODEL;
+        return GptModels::resolve(Config::get('gpt_model_chat'));
     }
 
     private function getMaxTokens(): int

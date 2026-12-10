@@ -8,6 +8,9 @@ Codebuster\GptBundle\Controller\:
   resource: ../../../src/Controller
   public: true
 
+Codebuster\GptBundle\Migration\:
+  resource: ../../../src/Migration
+
 Codebuster\GptBundle\Classes\GroupWidgetContentExtractor:
   arguments:
     $registry: '@?Mvo\ContaoGroupWidget\Group\Registry'
