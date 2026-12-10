@@ -69,7 +69,7 @@ namespace {
 
     $migration = new GptModelMigration(new ContaoFramework());
 
-    foreach (['gpt-5-mini' => 'gpt-6.1-terra', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-4o' => 'gpt-6-luna', 'old-model' => 'gpt-6-luna'] as $model => $replacement) {
+    foreach (['gpt-5-mini' => 'gpt-6-luna', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-3.5-turbo' => 'gpt-6-luna', 'old-model' => 'gpt-6-luna'] as $model => $replacement) {
         Config::$values = ['gpt_model_chat' => $model];
         Config::$persisted = [];
         check($migration->shouldRun(), 'Migration must run for ' . $model);

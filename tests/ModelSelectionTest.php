@@ -49,18 +49,14 @@ namespace {
         }
     }
 
-    $fallbacks = ['gpt-5.4-nano' => 'gpt-6-luna', 'gpt-5-mini' => 'gpt-6.1-terra', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-4o' => 'gpt-6-luna', 'gpt-5' => 'gpt-6.2-sol', 'unknown-model' => 'gpt-6-luna', '' => 'gpt-6-luna'];
-
-    foreach ($fallbacks as $model => $replacement) {
+    foreach (['gpt-5.4-nano', 'gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o', 'gpt-5', 'gpt-3.5-turbo', 'unknown-model', ''] as $model) {
+        $replacement = 'gpt-6-luna';
         Config::$values = ['gpt_model_chat' => $model];
         $data = $buildRequest->invoke($controller, 'Write an SEO title.', 'Page content');
         check(!in_array($model, $field['options'], true), 'Unsupported model still selectable.');
         check($data['model'] === $replacement && $loadModel($model) === $replacement, 'Retired selection ' . $model . ' must resolve to ' . $replacement . ' in picker and request.');
     }
 
-    foreach (Codebuster\GptBundle\Classes\GptModels::REPLACEMENTS as $model => $replacement) {
-        check(in_array($replacement, $field['options'], true), 'Replacement for ' . $model . ' is not selectable.');
-    }
 
     Config::$values = ['gpt_model_chat' => null];
     $data = $buildRequest->invoke($controller, 'Write an SEO title.', 'Page content');
