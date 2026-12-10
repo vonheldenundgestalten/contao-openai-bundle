@@ -69,7 +69,8 @@ namespace {
 
     $migration = new GptModelMigration(new ContaoFramework());
 
-    foreach (['gpt-5-mini' => 'gpt-6-luna', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-3.5-turbo' => 'gpt-6-luna', 'old-model' => 'gpt-6-luna'] as $model => $replacement) {
+    // Shut down or within 60 days of the shutdown (gpt-4.1-mini: 14 Jan 2027).
+    foreach (['gpt-5-mini' => 'gpt-6-luna', 'gpt-4.1-mini' => 'gpt-6-luna', 'gpt-3.5-turbo' => 'gpt-6-luna'] as $model => $replacement) {
         Config::$values = ['gpt_model_chat' => $model];
         Config::$persisted = [];
         check($migration->shouldRun(), 'Migration must run for ' . $model);
@@ -78,7 +79,8 @@ namespace {
         check(!$migration->shouldRun(), 'Migration must not run twice for ' . $model);
     }
 
-    foreach (['gpt-6-luna', 'gpt-5.4', '', null] as $model) {
+    // Supported models and older models without a shutdown date are kept.
+    foreach (['gpt-6-luna', 'gpt-5.4', 'gpt-5.2', 'old-model', '', null] as $model) {
         Config::$values = ['gpt_model_chat' => $model];
         check(!$migration->shouldRun(), 'Migration must not touch ' . var_export($model, true));
     }

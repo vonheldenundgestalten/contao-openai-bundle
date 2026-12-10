@@ -258,7 +258,8 @@ class GptController
             unset($postData['temperature']);
             // The completion limit includes reasoning tokens as well as visible output.
             $postData['max_completion_tokens'] += 4096;
-        } else {
+        } elseif (preg_match('/^gpt-(?:5\.\d+|6(?:\.\d+)?)(?:-|$)/', $model)) {
+            // GPT-5.1 and newer support sampling parameters when reasoning is disabled.
             $postData['reasoning_effort'] = 'none';
         }
 

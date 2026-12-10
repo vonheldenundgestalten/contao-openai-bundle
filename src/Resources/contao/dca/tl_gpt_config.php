@@ -18,7 +18,7 @@ $loadGptDefault = static function ($default): \Closure {
     };
 };
 
-$gptModels = GptModels::SUPPORTED_MODELS;
+$gptModels = GptModels::getOptions(\Contao\Config::get('gpt_model_chat'));
 $loadGptModel = static function ($value) {
     return GptModels::resolve($value);
 };
