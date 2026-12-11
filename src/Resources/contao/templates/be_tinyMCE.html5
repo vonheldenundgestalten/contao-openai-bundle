@@ -2,21 +2,32 @@
 
 namespace Contao;
 
-if ($this->enableTinyMce):
+// Contao 5.5+ passes enableTinyMce and initializes TinyMCE via a Stimulus controller,
+// Contao 5.3 has neither and still uses useRTE and tinymce.init()
+$stimulus = isset($this->enableTinyMce);
+
+if ($stimulus ? $this->enableTinyMce : $GLOBALS['TL_CONFIG']['useRTE']):
 
 ?>
+<?php if (!$stimulus): ?>
+<script>window.tinymce || document.write('<script src="<?= $this->asset('js/tinymce.min.js', 'contao-components/tinymce4') ?>">\x3C/script>')</script>
+<?php endif; ?>
 <script>
 {
   const config = {
     min_height: 336,
-    language: '<?= $this->tinyMceLanguage ?>',
+    language: '<?= $stimulus ? $this->tinyMceLanguage : Backend::getTinyMceLanguage() ?>',
     element_format: 'html',
     document_base_url: '<?= Environment::get('base') ?>',
     entities: '160,nbsp,60,lt,62,gt,173,shy',
     license_key: 'gpl',
     branding: false,
     promotion: false,
+    <?php if ($stimulus): ?>
     skin: (document.documentElement.dataset.colorScheme === 'dark' ? 'oxide-dark' : 'oxide'),
+    <?php else: ?>
+    skin: (document.documentElement.dataset.colorScheme === 'dark' ? 'tinymce-5-dark' : 'tinymce-5'),
+    <?php endif; ?>
     setup: function (editor) {
       editor.getElement().removeAttribute('required');
       document.querySelectorAll('[accesskey]').forEach(function (el) {
@@ -90,7 +101,8 @@ if ($this->enableTinyMce):
     <?php $this->endblock(); ?>
 
     <?php $this->block('content_css'); ?>
-      content_css: document.documentElement.dataset.colorScheme === 'dark' ? '<?= $this->asset('tinymce-dark.css', 'system/themes/'.$this->theme) ?>' : '<?= $this->asset('tinymce.css', 'system/themes/'.$this->theme) ?>',
+      <?php $theme = $stimulus ? $this->theme : Backend::getTheme(); ?>
+      content_css: document.documentElement.dataset.colorScheme === 'dark' ? '<?= $this->asset('tinymce-dark.css', 'system/themes/'.$theme) ?>' : '<?= $this->asset('tinymce.css', 'system/themes/'.$theme) ?>',
     <?php $this->endblock(); ?>
 
     <?php $this->block('plugins'); ?>
@@ -132,11 +144,15 @@ if ($this->enableTinyMce):
     importcss_append: true
   };
 
+  <?php if ($stimulus): ?>
   // Add Stimulus data and controller reference
   const target = document.querySelector('#<?= $this->selector ?>');
   target.tinymceConfig = config;
   target.setAttribute('data-action', 'turbo:before-visit@window->contao--tinymce#leave');
   target.setAttribute('data-controller', `${target.getAttribute('data-controller') || ''} contao--tinymce`.trim());
+  <?php else: ?>
+  window.tinymce && tinymce.init({ ...config, selector: '#<?= $this->selector ?>' });
+  <?php endif; ?>
 }
 </script>
 <?php endif; ?>
